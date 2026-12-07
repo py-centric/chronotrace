@@ -1,0 +1,1 @@
+{"default":{"identifier":"default","description":"Default minimal desktop window capability for ChronoTrace","local":true,"windows":["main"],"permissions":["core:default"]}}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "ChronoTrace",
+  "version": "1.0.0",
+  "identifier": "za.co.pycentric.chronotrace",
+  "build": {
+    "frontendDist": "../dist-afrihost"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "ChronoTrace Polyglot Profiler",
+        "width": 1440,
+        "height": 900,
+        "minWidth": 1024,
+        "minHeight": 680,
+        "resizable": true
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": false,
+    "icon": [
+      "icons/icon.png"
+    ]
+  }
+}

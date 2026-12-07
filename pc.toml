@@ -1,0 +1,31 @@
+# PyCentric Workspace Configuration (ADR-L0-CLI-01, ADR-L0-DX-07, ADR-L0-DX-09)
+schema_version = "1.0.0"
+
+[project]
+name = "chronotrace"
+version = "1.0.0"
+layer = "L0"
+engagement_tier = "internal"
+license_posture = "osi-weak-copyleft"
+license = "AGPL-3.0-only"
+description = "Polyglot CPU/memory profiler, collapsed-stack flame graph viewer, local benchmark runner CLI, and Tauri v2 desktop app"
+
+[surfaces]
+web = "react-19-vite-zero-cdn"
+desktop = "tauri-v2"
+cli = "python-3.15-stdlib"
+mcp = "none"
+
+[toolchain]
+bun = ">=1.1.0"
+python = ">=3.15"
+rust = ">=1.89"
+cargo = ">=1.89"
+git = ">=2.30.0"
+
+[tasks]
+install = "bun install"
+lint = "bun run lint"
+test = "bun test && uv run pytest cli/tests"
+build = "bun run build"
+clean = "bun run clean"
