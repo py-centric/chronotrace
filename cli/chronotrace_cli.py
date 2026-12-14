@@ -25,6 +25,9 @@ from typing import Iterable
 SUPPORTED_LANGUAGES = ("python", "rust", "go", "ts", "dart")
 SUPPORTED_WORKLOADS = ("compute", "alloc", "sort")
 
+# Profile mode flags (used by chronotrace_cli.py profile …)
+PROFILE_MODES = ("auto", "python", "node", "bun", "exec")
+
 
 @dataclass(frozen=True)
 class RuntimeInfo:
@@ -628,7 +631,7 @@ def build_report_payload(
 def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         prog="chronotrace",
-        description="ChronoTrace real local polyglot benchmark & collapsed-stack profiler CLI.",
+        description="ChronoTrace real local polyglot benchmark & profiler CLI.",
     )
     parser.add_argument(
         "--languages",
@@ -681,11 +684,75 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         action="store_true",
         help="Only detect installed local runtimes without executing benchmarks.",
     )
+
+    # Subparsers for profile and serve subcommands
+    subparsers = parser.add_subparsers(dest="subcommand", help="Available subcommands")
+
+    # --- profile subcommand ---
+    profile_parser = subparsers.add_parser(
+        "profile", help="Profile a command and output ChronoTrace profile data",
+    )
+    profile_parser.add_argument(
+        "--mode", choices=PROFILE_MODES, default="auto",
+        help="Profiling mode: auto/python/node/bun/exec (default: auto)",
+    )
+    profile_parser.add_argument(
+        "--cwd", type=Path, default=None,
+        help="Working directory for the profiled command",
+    )
+    profile_parser.add_argument(
+        "--runs", type=int, default=1,
+        help="Number of repetition runs (exec mode only)",
+    )
+    profile_parser.add_argument(
+        "--title", type=str, default=None,
+        help="Human-readable title for the profile",
+    )
+    profile_parser.add_argument(
+        "--json-out", type=Path, default=None,
+        help="Path to write the profile JSON output (schema: chronotrace-profile/v1)",
+    )
+    profile_parser.add_argument(
+        "--folded-out", type=Path, default=None,
+        help="Path to write the Brendan Gregg .folded collapsed-stack output",
+    )
+    profile_parser.add_argument(
+        "--push", nargs="?", const="http://127.0.0.1:8199", default=None,
+        help="Push the profile to the local collector URL after profiling",
+    )
+    profile_parser.add_argument(
+        "command", nargs=argparse.REMAINDER,
+        help="The command to profile (all remaining args; use -- to separate options)",
+    )
+
+    # --- serve subcommand ---
+    serve_parser = subparsers.add_parser(
+        "serve", help="Run the chronotrace local collector server",
+    )
+    serve_parser.add_argument(
+        "--host", default="127.0.0.1",
+        help="Bind host address (default: 127.0.0.1)",
+    )
+    serve_parser.add_argument(
+        "--port", type=int, default=8199,
+        help="Bind port number (default: 8199)",
+    )
+
     return parser.parse_args(argv)
 
 
 def main(argv: list[str] | None = None) -> int:
     args = _parse_args(argv)
+
+    # --- profile subcommand ---
+    if args.subcommand == "profile":
+        return _main_profile(args)
+
+    # --- serve subcommand ---
+    if args.subcommand == "serve":
+        return _main_serve(args)
+
+    # --- existing benchmark logic (detect-only or full run) ---
     out_format = "json" if args.json else args.format
     runtimes = detect_runtimes()
 
@@ -745,6 +812,91 @@ def main(argv: list[str] | None = None) -> int:
                 f"{r.language:8s} {r.status:8s} {r.wall_us:10d} {r.cpu_total_us:10d} "
                 f"{r.peak_rss_kb:9d} {r.throughput_ops_per_sec:10.1f} {r.checksum:>12s}"
             )
+    return 0
+
+
+def _main_profile(args: argparse.Namespace) -> int:
+    """Handle the ``chronotrace_cli.py profile`` subcommand."""
+    try:
+        from cli.project_profiler import profile_command, push_to_collector
+    except ImportError:
+        from project_profiler import profile_command, push_to_collector
+
+    command: list[str] = args.command
+    if not command:
+        print("Error: no command specified after ``profile``", file=sys.stderr)
+        return 2
+
+    # If the first command arg is "--", remove it and use the rest
+    if command[0] == "--":
+        command = command[1:]
+
+    if not command:
+        print("Error: no command specified after ``profile --``", file=sys.stderr)
+        return 2
+
+    mode = args.mode
+    cwd = args.cwd
+    runs = args.runs
+    title = args.title
+
+    payload = profile_command(
+        command=command,
+        mode=mode,
+        cwd=cwd,
+        runs=runs,
+        title=title,
+    )
+
+    if args.push:
+        collector_url = str(args.push)
+        result = push_to_collector(collector_url, json.dumps(payload), filename=f"profile_{os.getpid()}.json")
+        if result.get("status") == "ok":
+            print(f"[chronotrace] profile pushed to collector (seq={result.get('body', {}).get('seq')})", file=sys.stderr)
+        else:
+            print(f"[chronotrace] failed to push to collector: {result}", file=sys.stderr)
+
+    if args.json_out:
+        args.json_out.parent.mkdir(parents=True, exist_ok=True)
+        args.json_out.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+        print(f"[chronotrace] wrote profile JSON to {args.json_out}", file=sys.stderr)
+
+    if args.folded_out:
+        args.folded_out.parent.mkdir(parents=True, exist_ok=True)
+        folded = payload.get("collapsed_stacks", "")
+        if folded:
+            args.folded_out.write_text(folded, encoding="utf-8")
+            print(f"[chronotrace] wrote folded stacks to {args.folded_out}", file=sys.stderr)
+        else:
+            print("[chronotrace] no collapsed stacks to write", file=sys.stderr)
+
+    if not args.json_out and not args.folded_out and not args.push:
+        print(json.dumps(payload, indent=2))
+
+    return int(payload.get("returncode", 0))
+
+
+def _main_serve(args: argparse.Namespace) -> int:
+    """Handle the ``chronotrace_cli.py serve`` subcommand."""
+    try:
+        from cli.collector_server import start_collector_server, stop_collector_server
+    except ImportError:
+        from collector_server import start_collector_server, stop_collector_server
+
+    host = args.host
+    port = args.port
+
+    server = start_collector_server(host=host, port=port)
+    print(f"[chronotrace] collector running at http://{host}:{port}", file=sys.stderr)
+
+    try:
+        # Run server in the foreground; Ctrl+C stops it
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print("[chronotrace] collector shutting down", file=sys.stderr)
+    finally:
+        stop_collector_server(server)
+
     return 0
 
 

@@ -34,6 +34,7 @@ import {
   getPresetsByLanguage,
 } from './engine/presets';
 import {
+  detectAndParseArtifact,
   exportToCollapsedStacks,
   exportToPprofJson,
   parseCollapsedStacks,
@@ -207,6 +208,9 @@ export default function App() {
   >(null);
   const [importedReport, setImportedReport] = useState<ProfileReport | null>(null);
   const [importedFileName, setImportedFileName] = useState<string | null>(null);
+  const [collectorAutoPoll, setCollectorAutoPoll] = useState<boolean>(false);
+  const [collectorSeq, setCollectorSeq] = useState<number>(0);
+  const [collectorStatus, setCollectorStatus] = useState<'idle' | 'connected' | 'offline'>('idle');
   const [thresholdConfig, setThresholdConfig] = useState<ResourceThresholdConfig>({
     enabled: true,
     maxCpuTimeMs: 500,
@@ -461,29 +465,85 @@ export default function App() {
     );
   };
 
-  const handleImportProfileFile = (file: File) => {
-    const reader = new FileReader();
-    reader.onload = () => {
+  const handleImportArtifact = useCallback(
+    (rawText: string, fileName: string) => {
       try {
-        const text = String(reader.result ?? '');
-        const trimmed = text.trim();
-        const loaded =
-          file.name.endsWith('.json') || trimmed.startsWith('{')
-            ? parseImportedProfileJson(text)
-            : parseCollapsedStacks(text, { title: file.name });
-        setImportedReport(loaded);
-        setImportedFileName(file.name);
-        setSelectedFunctionId(loaded.functions[0]?.id ?? null);
+        const parsed = detectAndParseArtifact(rawText, fileName);
+        if (parsed.kind === 'trace') {
+          setTraces((prev) => (prev.some((t) => t.id === parsed.trace.id) ? prev : [parsed.trace, ...prev]));
+          setActiveTraceId(parsed.trace.id);
+          setActiveTab('waterfall');
+          showToast(
+            `Loaded Trace: ${parsed.trace.name}`,
+            `${parsed.trace.spans.length} spans | ${parsed.trace.totalDurationMs.toFixed(1)} ms`,
+            'success'
+          );
+          return;
+        }
+        setImportedReport(parsed.report);
+        setImportedFileName(fileName);
+        setSelectedFunctionId(parsed.report.functions[0]?.id ?? null);
+        if (parsed.trace) {
+          setTraces((prev) => [parsed.trace!, ...prev]);
+          setActiveTraceId(parsed.trace.id);
+        }
         setActiveTab('metrics');
         showToast(
-          `Loaded profile: ${file.name}`,
-          `${loaded.functions.length} frames | ${formatDurationUs(loaded.totalDurationUs)}`,
+          `Loaded profile: ${fileName}`,
+          `${parsed.report.functions.length} frames | ${formatDurationUs(parsed.report.totalDurationUs)}`,
           'success'
         );
       } catch (err: unknown) {
-        const msg = err instanceof Error ? err.message : 'Failed to parse profile file.';
-        showToast('Profile import failed', msg, 'info');
+        const msg = err instanceof Error ? err.message : 'Failed to parse artifact.';
+        showToast('Artifact import failed', msg, 'info');
       }
+    },
+    [showToast]
+  );
+
+  const handleFetchCollectorLatest = useCallback(
+    async (manual = true) => {
+      try {
+        const res = await fetch('http://127.0.0.1:8199/api/latest', {
+          signal: AbortSignal.timeout(2500),
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = (await res.json()) as {
+          seq?: number;
+          filename?: string | null;
+          payload?: string | null;
+        };
+        setCollectorStatus('connected');
+        const nextSeq = Number(data.seq ?? 0);
+        if (nextSeq > collectorSeq && typeof data.payload === 'string' && data.payload.trim()) {
+          setCollectorSeq(nextSeq);
+          handleImportArtifact(data.payload, data.filename ?? `collector-${nextSeq}.json`);
+        } else if (manual) {
+          showToast('Collector connected', nextSeq === 0 ? 'Waiting for pushed profiles' : `Already at seq=${nextSeq}`, 'info');
+        }
+      } catch {
+        setCollectorStatus('offline');
+        if (manual) {
+          showToast('Collector offline', 'Run: python3 cli/chronotrace_cli.py serve --port 8199', 'info');
+        }
+      }
+    },
+    [collectorSeq, handleImportArtifact, showToast]
+  );
+
+  useEffect(() => {
+    if (!collectorAutoPoll) return;
+    void handleFetchCollectorLatest(false);
+    const id = window.setInterval(() => {
+      void handleFetchCollectorLatest(false);
+    }, 2000);
+    return () => window.clearInterval(id);
+  }, [collectorAutoPoll, handleFetchCollectorLatest]);
+
+  const handleImportProfileFile = (file: File) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      handleImportArtifact(String(reader.result ?? ''), file.name);
     };
     reader.readAsText(file);
   };
@@ -958,6 +1018,12 @@ export default function App() {
         onClose={() => setImportModalOpen(false)}
         onImportTrace={handleImportTrace}
         onImportProfileFile={handleImportProfileFile}
+        onImportArtifact={handleImportArtifact}
+        collectorAutoPoll={collectorAutoPoll}
+        onToggleCollectorAutoPoll={setCollectorAutoPoll}
+        onFetchCollectorLatest={() => handleFetchCollectorLatest(true)}
+        collectorStatus={collectorStatus}
+        collectorSeq={collectorSeq}
       />
 
       <SettingsModal

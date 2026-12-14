@@ -10,6 +10,11 @@ import {
   ScalingPoint,
   TimelineSample,
 } from './types';
+import {
+  parseChromeTraceEvents,
+  parseSpeedscopeJson,
+  parseV8CpuProfile,
+} from './realProfileParsers';
 
 export interface CollapsedStackOptions {
   title?: string;
@@ -520,7 +525,33 @@ export function parseImportedProfileJson(jsonText: string): ProfileReport {
     };
   }
 
+  // Case 4: V8 CPU profile (.cpuprofile) from Node / Bun / Chrome DevTools
+  if (Array.isArray(parsed.nodes) && Array.isArray(parsed.samples)) {
+    return parseV8CpuProfile(parsed as Record<string, unknown>, 'imported-cpuprofile');
+  }
+
+  // Case 5: Speedscope JSON (shared.frames + profiles)
+  if (Array.isArray(parsed.profiles) && parsed.shared && typeof parsed.shared === 'object') {
+    return parseSpeedscopeJson(parsed as Record<string, unknown>, 'imported-speedscope');
+  }
+
+  // Case 6: Chrome Trace Event Format (traceEvents or top-level array)
+  if (Array.isArray(parsed.traceEvents) || Array.isArray(parsed)) {
+    const { report } = parseChromeTraceEvents(parsed, 'imported-chrometrace');
+    return report;
+  }
+
   throw new Error(
-    'Unrecognized JSON profile format. Expected ChronoTrace JSON export, CLI benchmark JSON, or pprof-JSON.'
+    'Unrecognized JSON profile format. Expected ChronoTrace JSON export, CLI benchmark JSON, pprof-JSON, V8 .cpuprofile, Speedscope JSON, or Chrome Trace Events.'
   );
 }
+
+/**
+ * Re-exports from realProfileParsers for convenient single-module import.
+ */
+export {
+  parseV8CpuProfile,
+  parseChromeTraceEvents,
+  parseSpeedscopeJson,
+  detectAndParseArtifact,
+} from './realProfileParsers';
