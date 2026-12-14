@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Activity, FolderKanban, Play, Settings } from 'lucide-react';
 
 export type WorkspaceTab =
@@ -48,6 +48,23 @@ export const TopBar: React.FC<TopBarProps> = ({
     { id: 'compare', label: 'Compare & Diff' },
     { id: 'debugger', label: 'Python Debugger' },
   ];
+
+  const [calmMode, setCalmMode] = useState<boolean>(() => {
+    try {
+      return window.localStorage.getItem('pycentric_calm_mode') === 'true';
+    } catch {
+      return false;
+    }
+  });
+
+  useEffect(() => {
+    document.documentElement.dataset.calm = calmMode ? 'true' : 'false';
+    try {
+      window.localStorage.setItem('pycentric_calm_mode', String(calmMode));
+    } catch {
+      // Ignore storage errors
+    }
+  }, [calmMode]);
 
   const activeProject =
     WORKSPACE_PROJECTS.find((p) => p.id === workspaceId) ?? WORKSPACE_PROJECTS[0];
@@ -124,6 +141,21 @@ export const TopBar: React.FC<TopBarProps> = ({
 
       {/* Zone 3: Settings & Primary Run Action */}
       <div className="order-2 lg:order-3 flex items-center gap-2 shrink-0">
+        <button
+          type="button"
+          onClick={() => setCalmMode((prev) => !prev)}
+          aria-pressed={calmMode}
+          aria-label="Toggle Calm Mode"
+          title="Calm Mode (reduce motion & saturate)"
+          className={`px-2.5 py-1.5 rounded-lg border text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+            calmMode
+              ? 'border-violet-600 bg-violet-600/15 text-violet-700 dark:text-violet-300'
+              : 'border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0B0F19] text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
+          }`}
+        >
+          {calmMode ? 'Calm: On' : 'Calm'}
+        </button>
+
         <button
           type="button"
           onClick={onOpenSettings}
