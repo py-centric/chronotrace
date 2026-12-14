@@ -159,7 +159,7 @@ export const FlameGraphView: React.FC<FlameGraphViewProps> = ({
                     onSelectFunction(node.functionId);
                   }}
                   style={{ width: `${widthPct}%` }}
-                  className={`min-w-[175px] px-3 rounded border text-left transition-all flex items-center justify-between gap-2 overflow-hidden cursor-pointer ${getFrameColor(
+                  className={`min-w-[175px] px-3 rounded border text-left transition-colors flex items-center justify-between gap-2 overflow-hidden cursor-pointer ${getFrameColor(
                     node,
                     isSelected
                   )}`}

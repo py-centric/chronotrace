@@ -275,9 +275,11 @@ export const KeyboardShortcutsModal: React.FC<KeyboardShortcutsModalProps> = ({
   if (!open) return null;
 
   const shortcuts = [
-    { keys: '⌘ / Ctrl + Enter', action: 'Run / Re-run active benchmark' },
-    { keys: '1 - 5', action: 'Switch between Metrics, Flame Graph, Timeline, Compare, Python Debugger' },
-    { keys: '↑ / ↓', action: 'Select previous or next traced function' },
+    { keys: 'Cmd / Ctrl + Enter', action: 'Run / Re-run active benchmark' },
+    { keys: '1 - 6', action: 'Switch between Trace Waterfall, Metrics, Flame Graph, Timeline, Compare, Debugger' },
+    { keys: 'i', action: 'Open OpenTelemetry Trace & Profile Ingestion modal' },
+    { keys: ',', action: 'Open Enterprise Workspace Settings' },
+    { keys: 'Up / Down', action: 'Select previous or next traced function' },
     { keys: '[', action: 'Collapse or expand source code sidebar' },
     { keys: '?', action: 'Open or close keyboard shortcuts guide' },
     { keys: 'Esc', action: 'Close open popovers, menus, or dialogs' },

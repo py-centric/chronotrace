@@ -6,7 +6,7 @@ name = "chronotrace"
 version = "2.0.0"
 layer = "L0"
 engagement_tier = "internal"
-license_posture = "osi-weak-copyleft"
+license_posture = "osi-strong-copyleft"
 license = "AGPL-3.0-only"
 description = "Polyglot CPU/memory profiler, collapsed-stack flame graph viewer, local benchmark runner CLI, and Tauri v2 desktop app"
 

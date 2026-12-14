@@ -1,0 +1,6 @@
+[http://127.0.0.1:4173/] PASS ✓ (0.00s)
+[http://127.0.0.1:4173/index.html] PASS ✓ (0.00s)
+[PASS] http://127.0.0.1:4173/ (status=Some(200))
+[PASS] http://127.0.0.1:4173/index.html (status=Some(200))
+
+=== PASSED === 2 passed, 0 failed in 0.00s

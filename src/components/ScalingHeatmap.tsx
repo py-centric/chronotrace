@@ -285,7 +285,7 @@ export const ScalingHeatmap: React.FC<ScalingHeatmapProps> = ({
                       aria-label={`N=${cell.inputSizeN}, ${cell.iterations} iterations: ${formatSignedDelta(
                         cell.activeDeltaPct
                       )} (${getBucketLabel(cell.bucket)})`}
-                      className={`relative px-2 py-2 rounded-md border font-mono tabular-nums text-center transition-all cursor-pointer ${getCellToneClasses(
+                      className={`relative px-2 py-2 rounded-md border font-mono tabular-nums text-center transition-colors cursor-pointer ${getCellToneClasses(
                         cell.bucket,
                         isSelected
                       )}`}

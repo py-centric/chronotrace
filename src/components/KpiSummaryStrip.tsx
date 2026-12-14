@@ -694,7 +694,7 @@ export const KpiSummaryStrip: React.FC<KpiSummaryStripProps> = ({
                 <div className="mt-2 pt-1.5 border-t border-slate-200/70 dark:border-slate-800/80 space-y-1">
                   <div className="w-full h-1.5 rounded-full bg-slate-200/80 dark:bg-slate-800 overflow-hidden">
                     <div
-                      className={`h-full rounded-full transition-all duration-200 ${
+                      className={`h-full rounded-full transition-[width] duration-200 ${
                         isBreached
                           ? 'bg-rose-500'
                           : utilPct >= 75

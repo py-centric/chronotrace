@@ -1,0 +1,32 @@
+record video start "docs/ga-evidence/videos"
+goto "http://127.0.0.1:4173/"
+wait for_selector "[data-testid='trace-waterfall-view']"
+screenshot "docs/ga-evidence/screenshots/01_trace_waterfall_obsidian.png"
+
+click "button:has-text('Function Metrics')"
+wait for_load_state "networkidle"
+screenshot "docs/ga-evidence/screenshots/02_function_metrics.png"
+
+click "button:has-text('Flame Graph')"
+wait for_selector "[data-testid='flamegraph-canvas']"
+screenshot "docs/ga-evidence/screenshots/03_flamegraph.png"
+
+click "button:has-text('Compare & Diff')"
+wait for_load_state "networkidle"
+screenshot "docs/ga-evidence/screenshots/04_compare_diff.png"
+
+click "button:has-text('Import Trace')"
+wait for_selector "[role='dialog']"
+screenshot "docs/ga-evidence/screenshots/05_import_modal.png"
+click "button[aria-label='Close trace import modal']"
+
+click "button[aria-label='Open workspace settings']"
+wait for_selector "[role='dialog']"
+screenshot "docs/ga-evidence/screenshots/06_settings_modal.png"
+click "button:has-text('Daylight Ivory')"
+click "button:has-text('Done')"
+
+click "button:has-text('Trace Waterfall')"
+wait for_selector "[data-testid='trace-waterfall-view']"
+screenshot "docs/ga-evidence/screenshots/07_trace_waterfall_daylight.png"
+record video stop

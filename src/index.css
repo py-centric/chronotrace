@@ -3,8 +3,36 @@
 
 @layer base {
   :root {
-    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-sans: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    /* Daylight Ivory Enterprise Palette */
+    --ct-canvas: #F8F7FC;
+    --ct-surface: #FFFFFF;
+    --ct-surface-elevated: #F3F1FA;
+    --ct-sidebar: #F4F2FA;
+    --ct-topbar: #FFFFFF;
+    --ct-border: rgba(15, 23, 42, 0.11);
+    --ct-border-strong: rgba(91, 33, 182, 0.38);
+    --ct-primary: #5B21B6;
+    --ct-primary-hover: #7C3AED;
+    --ct-alert-bg: #FFF1F2;
+    --ct-alert-border: rgba(225, 29, 72, 0.45);
+  }
+
+  :root.dark {
+    /* Obsidian Dark Enterprise Palette */
+    --ct-canvas: #0B0F19;
+    --ct-surface: #111626;
+    --ct-surface-elevated: #171D30;
+    --ct-sidebar: #0E1320;
+    --ct-topbar: #0E1320;
+    --ct-border: rgba(148, 163, 184, 0.14);
+    --ct-border-strong: rgba(124, 58, 237, 0.48);
+    --ct-primary: #6D28D9;
+    --ct-primary-hover: #7C3AED;
+    --ct-alert-bg: rgba(76, 5, 25, 0.52);
+    --ct-alert-border: rgba(251, 113, 133, 0.48);
   }
 
   body {
@@ -24,7 +52,7 @@
   input:focus-visible,
   select:focus-visible,
   textarea:focus-visible {
-    outline: 2px solid #0f62fe;
+    outline: 2px solid #7C3AED;
     outline-offset: 2px;
   }
 }
@@ -33,143 +61,61 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* ============================================================================
- * Material 3 × Liquid Glass × Carbon Design Theme System
- * - Carbon Design (g100 / g10): obsidian carbon neutral spine, 1px hairline grids,
- *   IBM Carbon electric cobalt (#0f62fe / #4589ff) precision accents.
- * - Material 3 (M3): tonal container elevation hierarchy, expressive architectural
- *   radii (14px-16px), smooth emphasized easing cubic-bezier(0.2, 0, 0, 1).
- * - Liquid Glass: restrained specular top-rim refraction & frosted backdrop blur
- *   over subtle ambient atmospheric light fields (dark & light calibrated).
- * ============================================================================ */
-
-:root[data-theme-style="m3-glass-carbon"] {
-  --m3c-canvas-bg: #eef2f7;
-  --m3c-canvas-mesh:
-    radial-gradient(64% 48% at 14% 6%, rgba(15, 98, 254, 0.10) 0%, rgba(15, 98, 254, 0) 64%),
-    radial-gradient(48% 44% at 88% 12%, rgba(8, 145, 178, 0.08) 0%, rgba(8, 145, 178, 0) 60%),
-    radial-gradient(52% 40% at 55% 96%, rgba(99, 102, 241, 0.07) 0%, rgba(99, 102, 241, 0) 62%);
-  --m3c-glass-bg: rgba(255, 255, 255, 0.72);
-  --m3c-glass-elevated: rgba(255, 255, 255, 0.86);
-  --m3c-glass-sidebar: rgba(248, 250, 253, 0.78);
-  --m3c-glass-topbar: rgba(252, 253, 255, 0.80);
-  --m3c-glass-border: rgba(15, 23, 42, 0.10);
-  --m3c-glass-border-strong: rgba(15, 98, 254, 0.32);
-  --m3c-specular-rim: inset 0 1px 0 rgba(255, 255, 255, 0.90), inset 0 -1px 0 rgba(15, 23, 42, 0.04);
-  --m3c-shadow-surface: 0 8px 24px -16px rgba(15, 23, 42, 0.16), 0 1px 2px rgba(15, 23, 42, 0.05);
-  --m3c-primary: #0f62fe;
-  --m3c-primary-hover: #0353e9;
-  --m3c-tonal-bg: rgba(15, 98, 254, 0.08);
-  --m3c-alert-breach-bg: rgba(255, 241, 242, 0.82);
-  --m3c-alert-breach-border: rgba(225, 29, 72, 0.45);
-  --m3c-radius-surface: 16px;
-  --m3c-radius-control: 12px;
+/* Enterprise Carbon/Linear Precision Surfaces */
+.ct-canvas {
+  background-color: var(--ct-canvas);
 }
 
-:root.dark[data-theme-style="m3-glass-carbon"] {
-  /* Carbon Gray 100 (#161616) tinted with cool obsidian slate for optical depth */
-  --m3c-canvas-bg: #111317;
-  --m3c-canvas-mesh:
-    radial-gradient(60% 46% at 16% 4%, rgba(69, 137, 255, 0.14) 0%, rgba(69, 137, 255, 0) 64%),
-    radial-gradient(46% 42% at 88% 10%, rgba(56, 189, 248, 0.10) 0%, rgba(56, 189, 248, 0) 60%),
-    radial-gradient(50% 38% at 50% 98%, rgba(99, 102, 241, 0.09) 0%, rgba(99, 102, 241, 0) 62%);
-  --m3c-glass-bg: rgba(28, 31, 38, 0.68);
-  --m3c-glass-elevated: rgba(34, 38, 46, 0.80);
-  --m3c-glass-sidebar: rgba(22, 24, 29, 0.82);
-  --m3c-glass-topbar: rgba(22, 24, 29, 0.82);
-  --m3c-glass-border: rgba(255, 255, 255, 0.10);
-  --m3c-glass-border-strong: rgba(69, 137, 255, 0.42);
-  --m3c-specular-rim: inset 0 1px 0 rgba(255, 255, 255, 0.13), inset 0 -1px 0 rgba(0, 0, 0, 0.28);
-  --m3c-shadow-surface: 0 12px 32px -18px rgba(0, 0, 0, 0.72), 0 1px 0 rgba(255, 255, 255, 0.04);
-  --m3c-primary: #0f62fe;
-  --m3c-primary-hover: #357cff;
-  --m3c-tonal-bg: rgba(69, 137, 255, 0.14);
-  --m3c-alert-breach-bg: rgba(76, 5, 25, 0.56);
-  --m3c-alert-breach-border: rgba(251, 113, 133, 0.50);
-  --m3c-radius-surface: 16px;
-  --m3c-radius-control: 12px;
+.ct-topbar {
+  background-color: var(--ct-topbar);
+  border-bottom-color: var(--ct-border);
 }
 
-/* Refractive Canvas Backdrop */
-[data-theme-style="m3-glass-carbon"] .ct-canvas {
-  background-color: var(--m3c-canvas-bg);
-  background-image: var(--m3c-canvas-mesh);
-  background-attachment: fixed;
+.ct-sidebar {
+  background-color: var(--ct-sidebar);
+  border-color: var(--ct-border);
 }
 
-/* Liquid Glass TopBar with Carbon Hairline & Specular Edge */
-[data-theme-style="m3-glass-carbon"] .ct-topbar {
-  background: var(--m3c-glass-topbar);
-  backdrop-filter: blur(20px) saturate(160%);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
-  border-bottom-color: var(--m3c-glass-border);
-  box-shadow: var(--m3c-specular-rim);
+.ct-surface {
+  background-color: var(--ct-surface);
+  border-color: var(--ct-border);
+  transition: background-color 150ms ease, border-color 150ms ease;
 }
 
-/* Carbon × Liquid Glass Sidebar Rail */
-[data-theme-style="m3-glass-carbon"] .ct-sidebar {
-  background: var(--m3c-glass-sidebar);
-  backdrop-filter: blur(20px) saturate(150%);
-  -webkit-backdrop-filter: blur(20px) saturate(150%);
-  border-color: var(--m3c-glass-border);
+.ct-surface-elevated {
+  background-color: var(--ct-surface-elevated);
+  border-color: var(--ct-border);
 }
 
-/* Material 3 Tonal Liquid Glass Surface Container */
-[data-theme-style="m3-glass-carbon"] .ct-surface {
-  background: var(--m3c-glass-bg);
-  backdrop-filter: blur(18px) saturate(155%);
-  -webkit-backdrop-filter: blur(18px) saturate(155%);
-  border-color: var(--m3c-glass-border);
-  border-radius: var(--m3c-radius-surface);
-  box-shadow: var(--m3c-specular-rim), var(--m3c-shadow-surface);
-  transition: background-color 180ms cubic-bezier(0.2, 0, 0, 1),
-    border-color 180ms cubic-bezier(0.2, 0, 0, 1),
-    transform 180ms cubic-bezier(0.2, 0, 0, 1);
+.ct-kpi-card {
+  background-color: var(--ct-surface);
+  border-color: var(--ct-border);
+  border-radius: 12px;
+  transition: border-color 150ms ease;
 }
 
-[data-theme-style="m3-glass-carbon"] .ct-surface-elevated {
-  background: var(--m3c-glass-elevated);
-  backdrop-filter: blur(22px) saturate(165%);
-  -webkit-backdrop-filter: blur(22px) saturate(165%);
-  border-color: var(--m3c-glass-border);
-  border-radius: var(--m3c-radius-control);
-  box-shadow: var(--m3c-specular-rim), var(--m3c-shadow-surface);
+.ct-kpi-card:hover {
+  border-color: var(--ct-border-strong);
 }
 
-[data-theme-style="m3-glass-carbon"] .ct-kpi-card {
-  background: var(--m3c-glass-bg);
-  backdrop-filter: blur(16px) saturate(155%);
-  -webkit-backdrop-filter: blur(16px) saturate(155%);
-  border-color: var(--m3c-glass-border);
-  border-radius: 14px;
-  box-shadow: var(--m3c-specular-rim), var(--m3c-shadow-surface);
-  transition: border-color 180ms cubic-bezier(0.2, 0, 0, 1),
-    transform 180ms cubic-bezier(0.2, 0, 0, 1);
+.ct-kpi-card-breached {
+  background-color: var(--ct-alert-bg);
+  border-color: var(--ct-alert-border);
+  border-radius: 12px;
 }
 
-[data-theme-style="m3-glass-carbon"] .ct-kpi-card:hover {
-  border-color: var(--m3c-glass-border-strong);
-  transform: translateY(-1px);
+.ct-primary-btn {
+  background-color: var(--ct-primary);
+  transition: background-color 150ms ease, opacity 150ms ease;
 }
 
-[data-theme-style="m3-glass-carbon"] .ct-kpi-card-breached {
-  background: var(--m3c-alert-breach-bg);
-  backdrop-filter: blur(16px) saturate(165%);
-  -webkit-backdrop-filter: blur(16px) saturate(165%);
-  border-color: var(--m3c-alert-breach-border);
-  border-radius: 14px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 10px 26px -14px rgba(225, 29, 72, 0.45);
+.ct-primary-btn:hover {
+  background-color: var(--ct-primary-hover);
 }
 
-/* Carbon Primary Action Button with M3 Specular Top Rim */
-[data-theme-style="m3-glass-carbon"] .ct-primary-btn {
-  background: linear-gradient(180deg, var(--m3c-primary-hover) 0%, var(--m3c-primary) 100%);
-  border-radius: var(--m3c-radius-control);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 6px 18px -8px rgba(15, 98, 254, 0.65);
-}
-
-[data-theme-style="m3-glass-carbon"] .ct-primary-btn:hover {
-  filter: brightness(1.06);
+/* Compact density override */
+[data-density="compact"] main {
+  padding: 1rem;
 }
 
 @keyframes ct-alert-enter {
@@ -184,10 +130,10 @@
 }
 
 .ct-alert-animate {
-  animation: ct-alert-enter 180ms cubic-bezier(0.2, 0, 0, 1) forwards;
+  animation: ct-alert-enter 160ms ease-out forwards;
 }
 
-/* Subtle, high-legibility custom scrollbars for code buffers & telemetry panes */
+/* Precision scrollbars */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
@@ -207,11 +153,11 @@
 }
 
 .dark ::-webkit-scrollbar-thumb {
-  background: rgba(71, 85, 105, 0.55);
+  background: rgba(100, 116, 139, 0.45);
 }
 
 .dark ::-webkit-scrollbar-thumb:hover {
-  background: rgba(100, 116, 139, 0.75);
+  background: rgba(124, 58, 237, 0.65);
 }
 
 @media (prefers-reduced-motion: reduce) {

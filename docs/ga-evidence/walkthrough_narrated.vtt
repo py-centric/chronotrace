@@ -1,0 +1,36 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.953
+<v SPEAKER>Welcome to ChronoTrace Enterprise</v>
+<v SPEAKER>2.0, PyCentric's offline distributed</v>
+
+2
+00:00:04.953 --> 00:00:09.906
+<v SPEAKER>trace waterfall and polyglot</v>
+<v SPEAKER>performance workbench. In Obsidian</v>
+
+3
+00:00:09.906 --> 00:00:14.859
+<v SPEAKER>Dark mode, inspect OpenTelemetry span</v>
+<v SPEAKER>hierarchies, critical path</v>
+
+4
+00:00:14.859 --> 00:00:19.812
+<v SPEAKER>bottlenecks, p99 latency histograms,</v>
+<v SPEAKER>and deterministic local AI root-cause</v>
+
+5
+00:00:19.812 --> 00:00:24.765
+<v SPEAKER>diagnostics with graceful offline</v>
+<v SPEAKER>Ollama fallback. Switch seamlessly</v>
+
+6
+00:00:24.765 --> 00:00:29.718
+<v SPEAKER>across Function Metrics, Flame</v>
+<v SPEAKER>Graphs, differential A/B comparisons,</v>
+
+7
+00:00:29.718 --> 00:00:34.674
+<v SPEAKER>trace ingestion, and Daylight Ivory</v>
+<v SPEAKER>enterprise themes.</v>

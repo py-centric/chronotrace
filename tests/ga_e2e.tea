@@ -1,0 +1,16 @@
+# ChronoTrace Enterprise GA End-to-End Tea Suite
+# Run: TEA_ALLOW_LOOPBACK=1 tea run --parser local --sut-config sut.yaml tests/ga_e2e.tea
+
+## Step 1: Root SPA Shell
+GET http://127.0.0.1:4173/
+---
+Assert status is 200
+Assert response contains "ChronoTrace Enterprise"
+Assert response contains "root"
+
+## Step 2: Index HTML & Splash Metadata
+GET http://127.0.0.1:4173/index.html
+---
+Assert status is 200
+Assert response contains "Distributed Trace"
+Assert response contains "Initializing telemetry engine"

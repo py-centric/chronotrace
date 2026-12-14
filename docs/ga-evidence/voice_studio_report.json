@@ -1,0 +1,2180 @@
+{
+  "status": "VIDEO_MUX_FAILED",
+  "passed_all_gates": false,
+  "scaffold": null,
+  "lint": {
+    "valid": false,
+    "issues": [
+      "Missing mandatory statutory keyword(s) in spoken dialogue: ['popia', 'recorded', 'quality', 'compliance']"
+    ],
+    "em_dash_violation_lines": [],
+    "total_turns": 1,
+    "speakers": [
+      "SPEAKER"
+    ],
+    "total_spoken_words": 56,
+    "clean_verbatim_reference": "Welcome to ChronoTrace Enterprise 2.0, PyCentric's offline distributed trace waterfall and polyglot performance workbench. In Obsidian Dark mode, inspect OpenTelemetry span hierarchies, critical path bottlenecks, p99 latency histograms, and deterministic local AI root-cause diagnostics with graceful offline Ollama fallback. Switch seamlessly across Function Metrics, Flame Graphs, differential A/B comparisons, trace ingestion, and Daylight Ivory enterprise themes.",
+    "statutory_keywords_check": {
+      "popia": false,
+      "recorded": false,
+      "quality": false,
+      "compliance": false
+    },
+    "missing_statutory_keywords": [
+      "popia",
+      "recorded",
+      "quality",
+      "compliance"
+    ],
+    "wrylies_count": 0,
+    "wrylies_detected": [],
+    "unmapped_wrylies": [],
+    "south_african_lexicon_hits": [],
+    "oov_words_using_g2p_scanner": {
+      "across": "əkɹˈɑːs",
+      "ai": "ˌeɪˈaɪ",
+      "b": "bˈiː",
+      "bottlenecks": "bˈɑːtəlnˌɛks",
+      "cause": "kˈɔːz",
+      "chronotrace": "kɹˈɑːnətɹˌeɪs",
+      "comparisons": "kəmpˈæɹɪsənz",
+      "critical": "kɹˈɪɾɪkəl",
+      "dark": "dˈɑːɹk",
+      "daylight": "dˈeɪlaɪt",
+      "deterministic": "dɪtˌɜːmɪnˈɪstɪk",
+      "diagnostics": "dˌaɪəɡnˈɑːstɪks",
+      "differential": "dˌɪfɚɹˈɛnʃəl",
+      "distributed": "dˈɪstɹɪbjˌuːɾᵻd",
+      "enterprise": "ˈɛntɚpɹˌaɪz",
+      "fallback": "fˈɔːlbæk",
+      "flame": "flˈeɪm",
+      "function": "fˈʌŋkʃən",
+      "graceful": "ɡɹˈeɪsfəl",
+      "graphs": "ɡɹˈæfz",
+      "hierarchies": "hˈaɪɚɹɑːɹkiz",
+      "histograms": "hˈɪstəɡɹˌæmz",
+      "ingestion": "ɪnʤˈɛsʧən",
+      "inspect": "ɪnspˈɛkt",
+      "ivory": "ˈaɪvɚɹi",
+      "metrics": "mˈɛtɹɪks",
+      "mode": "mˈoʊd",
+      "obsidian": "əbsˈɪdiən",
+      "ollama": "ɑːlˈɑːmə",
+      "opentelemetry": "oʊpəntəlˈɛmətɹi",
+      "p99": "pˈiː nˈaɪnti nˈaɪn",
+      "path": "pˈæθ",
+      "performance": "pɚfˈɔːɹməns",
+      "polyglot": "pˈɑːlɪɡlˌɑːt",
+      "pycentric's": "paɪˈsɛntɹɪks",
+      "root": "ɹˈuːt",
+      "seamlessly": "sˈiːmləsli",
+      "span": "spˈæn",
+      "switch": "swˈɪʧ",
+      "trace": "tɹˈeɪs",
+      "waterfall": "wˈɔːɾɚfˌɔːl",
+      "workbench": "wˈɜːkbɛnʧ"
+    },
+    "suggested_custom_dictionary_stubs": {
+      "across": "əkɹˈɑːs",
+      "ai": "ˌeɪˈaɪ",
+      "b": "bˈiː",
+      "bottlenecks": "bˈɑːtəlnˌɛks",
+      "cause": "kˈɔːz",
+      "chronotrace": "kɹˈɑːnətɹˌeɪs",
+      "comparisons": "kəmpˈæɹɪsənz",
+      "critical": "kɹˈɪɾɪkəl",
+      "dark": "dˈɑːɹk",
+      "daylight": "dˈeɪlaɪt",
+      "deterministic": "dɪtˌɜːmɪnˈɪstɪk",
+      "diagnostics": "dˌaɪəɡnˈɑːstɪks",
+      "differential": "dˌɪfɚɹˈɛnʃəl",
+      "distributed": "dˈɪstɹɪbjˌuːɾᵻd",
+      "enterprise": "ˈɛntɚpɹˌaɪz",
+      "fallback": "fˈɔːlbæk",
+      "flame": "flˈeɪm",
+      "function": "fˈʌŋkʃən",
+      "graceful": "ɡɹˈeɪsfəl",
+      "graphs": "ɡɹˈæfz",
+      "hierarchies": "hˈaɪɚɹɑːɹkiz",
+      "histograms": "hˈɪstəɡɹˌæmz",
+      "ingestion": "ɪnʤˈɛsʧən",
+      "inspect": "ɪnspˈɛkt",
+      "ivory": "ˈaɪvɚɹi",
+      "metrics": "mˈɛtɹɪks",
+      "mode": "mˈoʊd",
+      "obsidian": "əbsˈɪdiən",
+      "ollama": "ɑːlˈɑːmə",
+      "opentelemetry": "oʊpəntəlˈɛmətɹi",
+      "p99": "pˈiː nˈaɪnti nˈaɪn",
+      "path": "pˈæθ",
+      "performance": "pɚfˈɔːɹməns",
+      "polyglot": "pˈɑːlɪɡlˌɑːt",
+      "pycentric's": "paɪˈsɛntɹɪks",
+      "root": "ɹˈuːt",
+      "seamlessly": "sˈiːmləsli",
+      "span": "spˈæn",
+      "switch": "swˈɪʧ",
+      "trace": "tɹˈeɪs",
+      "waterfall": "wˈɔːɾɚfˌɔːl",
+      "workbench": "wˈɜːkbɛnʧ"
+    },
+    "turns_breakdown": [
+      {
+        "turn_index": 0,
+        "speaker": "SPEAKER",
+        "emotion": "neutral",
+        "cadence": "natural",
+        "speaking_rate": 1.0,
+        "pitch_semitones": 0.0,
+        "breath_cues": [
+          "auto:inhale"
+        ],
+        "pause_cues_ms": [],
+        "tool_cues": [],
+        "clean_text": "Welcome to ChronoTrace Enterprise 2.0, PyCentric's offline distributed trace waterfall and polyglot performance workbench. In Obsidian Dark mode, inspect OpenTelemetry span hierarchies, critical path bottlenecks, p99 latency histograms, and deterministic local AI root-cause diagnostics with graceful offline Ollama fallback. Switch seamlessly across Function Metrics, Flame Graphs, differential A/B comparisons, trace ingestion, and Daylight Ivory enterprise themes."
+      }
+    ]
+  },
+  "lexicon": {
+    "input_text": "Welcome to ChronoTrace Enterprise 2.0, PyCentric's offline distributed trace waterfall and polyglot performance workbench. In Obsidian Dark mode, inspect OpenTelemetry span hierarchies, critical path bottlenecks, p99 latency histograms, and deterministic local AI root-cause diagnostics with graceful offline Ollama fallback. Switch seamlessly across Function Metrics, Flame Graphs, differential A/B comparisons, trace ingestion, and Daylight Ivory enterprise themes.",
+    "custom_dictionary_entries_applied": {},
+    "saved_dictionary_path": null,
+    "full_phonemized_ipa": "wˈɛlkʌm tə kɹˈoʊnoʊ tɹˈeɪs ˈɛntɚpɹˌaɪz tˈuː pɔɪnt zˈiəɹoʊ, paɪˈsɛntɹɪks ˈɔflaɪn dˈɪstɹɪbjˌuːɾᵻd tɹˈeɪs wˈɔːɾɚfˌɔːl ænd pˈɑːlɪɡlˌɑːt pɚfˈɔːɹməns wˈɜːkbɛnʧ. ɪn əbsˈɪdiən dˈɑːɹk mˈoʊd, ɪnspˈɛkt ˈoʊpən təlˈɛmətɹi spˈæn hˈaɪɚɹɑːɹkiz, kɹˈɪɾɪkəl pˈæθ bˈɑːtəlnˌɛks, pˈiː nˈaɪnti nˈaɪn lˈeɪtənsi hˈɪstəɡɹˌæmz, ænd dɪtˌɜːmɪnˈɪstɪk lˈoʊkəl ˌeɪˈaɪ ɹˈuːtkˈɔːz dˌaɪəɡnˈɑːstɪks wɪð ɡɹˈeɪsfəl ˈɔflaɪn ɑːlˈɑːmə fˈɔːlbæk. swˈɪʧ sˈiːmləsli əkɹˌɑːs fˈʌŋkʃən mˈɛtɹɪks, flˈeɪm ɡɹˈæfz, dˌɪfɚɹˈɛnʃəl ɐ slˈæʃ bˈiː kəmpˈæɹɪsənz, tɹˈeɪs ɪnʤˈɛsʧən, ænd dˈeɪlaɪt ˈaɪvɚɹi ˈɛntɚpɹˌaɪz θˈiːmz.",
+    "kokoro_token_ids": [
+      0,
+      65,
+      156,
+      86,
+      54,
+      53,
+      138,
+      55,
+      16,
+      62,
+      83,
+      16,
+      53,
+      123,
+      156,
+      57,
+      135,
+      56,
+      57,
+      135,
+      16,
+      62,
+      123,
+      156,
+      47,
+      102,
+      61,
+      16,
+      156,
+      86,
+      56,
+      62,
+      85,
+      58,
+      123,
+      157,
+      43,
+      102,
+      68,
+      16,
+      62,
+      156,
+      63,
+      158,
+      16,
+      58,
+      76,
+      102,
+      56,
+      62,
+      16,
+      68,
+      156,
+      51,
+      83,
+      123,
+      57,
+      135,
+      3,
+      16,
+      58,
+      43,
+      102,
+      61,
+      156,
+      86,
+      56,
+      62,
+      123,
+      102,
+      53,
+      61,
+      16,
+      156,
+      76,
+      48,
+      54,
+      43,
+      102,
+      56,
+      16,
+      46,
+      156,
+      102,
+      61,
+      62,
+      123,
+      102,
+      44,
+      52,
+      157,
+      63,
+      158,
+      125,
+      177,
+      46,
+      16,
+      62,
+      123,
+      156,
+      47,
+      102,
+      61,
+      16,
+      65,
+      156,
+      76,
+      158,
+      125,
+      85,
+      48,
+      157,
+      76,
+      158,
+      54,
+      16,
+      72,
+      56,
+      46,
+      16,
+      58,
+      156,
+      69,
+      158,
+      54,
+      102,
+      92,
+      54,
+      157,
+      69,
+      158,
+      62,
+      16,
+      58,
+      85,
+      48,
+      156,
+      76,
+      158,
+      123,
+      55,
+      83,
+      56,
+      61,
+      16,
+      65,
+      156,
+      87,
+      158,
+      53,
+      44,
+      86,
+      56,
+      133,
+      4,
+      16,
+      102,
+      56,
+      16,
+      83,
+      44,
+      61,
+      156,
+      102,
+      46,
+      51,
+      83,
+      56,
+      16,
+      46,
+      156,
+      69,
+      158,
+      123,
+      53,
+      16,
+      55,
+      156,
+      57,
+      135,
+      46,
+      3,
+      16,
+      102,
+      56,
+      61,
+      58,
+      156,
+      86,
+      53,
+      62,
+      16,
+      156,
+      57,
+      135,
+      58,
+      83,
+      56,
+      16,
+      62,
+      83,
+      54,
+      156,
+      86,
+      55,
+      83,
+      62,
+      123,
+      51,
+      16,
+      61,
+      58,
+      156,
+      72,
+      56,
+      16,
+      50,
+      156,
+      43,
+      102,
+      85,
+      123,
+      69,
+      158,
+      123,
+      53,
+      51,
+      68,
+      3,
+      16,
+      53,
+      123,
+      156,
+      102,
+      125,
+      102,
+      53,
+      83,
+      54,
+      16,
+      58,
+      156,
+      72,
+      119,
+      16,
+      44,
+      156,
+      69,
+      158,
+      62,
+      83,
+      54,
+      56,
+      157,
+      86,
+      53,
+      61,
+      3,
+      16,
+      58,
+      156,
+      51,
+      158,
+      16,
+      56,
+      156,
+      43,
+      102,
+      56,
+      62,
+      51,
+      16,
+      56,
+      156,
+      43,
+      102,
+      56,
+      16,
+      54,
+      156,
+      47,
+      102,
+      62,
+      83,
+      56,
+      61,
+      51,
+      16,
+      50,
+      156,
+      102,
+      61,
+      62,
+      83,
+      92,
+      123,
+      157,
+      72,
+      55,
+      68,
+      3,
+      16,
+      72,
+      56,
+      46,
+      16,
+      46,
+      102,
+      62,
+      157,
+      87,
+      158,
+      55,
+      102,
+      56,
+      156,
+      102,
+      61,
+      62,
+      102,
+      53,
+      16,
+      54,
+      156,
+      57,
+      135,
+      53,
+      83,
+      54,
+      16,
+      157,
+      47,
+      102,
+      156,
+      43,
+      102,
+      16,
+      123,
+      156,
+      63,
+      158,
+      62,
+      53,
+      156,
+      76,
+      158,
+      68,
+      16,
+      46,
+      157,
+      43,
+      102,
+      83,
+      92,
+      56,
+      156,
+      69,
+      158,
+      61,
+      62,
+      102,
+      53,
+      61,
+      16,
+      65,
+      102,
+      81,
+      16,
+      92,
+      123,
+      156,
+      47,
+      102,
+      61,
+      48,
+      83,
+      54,
+      16,
+      156,
+      76,
+      48,
+      54,
+      43,
+      102,
+      56,
+      16,
+      69,
+      158,
+      54,
+      156,
+      69,
+      158,
+      55,
+      83,
+      16,
+      48,
+      156,
+      76,
+      158,
+      54,
+      44,
+      72,
+      53,
+      4,
+      16,
+      61,
+      65,
+      156,
+      102,
+      133,
+      16,
+      61,
+      156,
+      51,
+      158,
+      55,
+      54,
+      83,
+      61,
+      54,
+      51,
+      16,
+      83,
+      53,
+      123,
+      157,
+      69,
+      158,
+      61,
+      16,
+      48,
+      156,
+      138,
+      112,
+      53,
+      131,
+      83,
+      56,
+      16,
+      55,
+      156,
+      86,
+      62,
+      123,
+      102,
+      53,
+      61,
+      3,
+      16,
+      48,
+      54,
+      156,
+      47,
+      102,
+      55,
+      16,
+      92,
+      123,
+      156,
+      72,
+      48,
+      68,
+      3,
+      16,
+      46,
+      157,
+      102,
+      48,
+      85,
+      123,
+      156,
+      86,
+      56,
+      131,
+      83,
+      54,
+      16,
+      70,
+      16,
+      61,
+      54,
+      156,
+      72,
+      131,
+      16,
+      44,
+      156,
+      51,
+      158,
+      16,
+      53,
+      83,
+      55,
+      58,
+      156,
+      72,
+      123,
+      102,
+      61,
+      83,
+      56,
+      68,
+      3,
+      16,
+      62,
+      123,
+      156,
+      47,
+      102,
+      61,
+      16,
+      102,
+      56,
+      82,
+      156,
+      86,
+      61,
+      133,
+      83,
+      56,
+      3,
+      16,
+      72,
+      56,
+      46,
+      16,
+      46,
+      156,
+      47,
+      102,
+      54,
+      43,
+      102,
+      62,
+      16,
+      156,
+      43,
+      102,
+      64,
+      85,
+      123,
+      51,
+      16,
+      156,
+      86,
+      56,
+      62,
+      85,
+      58,
+      123,
+      157,
+      43,
+      102,
+      68,
+      16,
+      119,
+      156,
+      51,
+      158,
+      55,
+      68,
+      4,
+      0
+    ],
+    "token_count": 563,
+    "word_lookup_trace": [
+      {
+        "word": "welcome",
+        "source": "common_english_ipa",
+        "ipa": "wˈɛlkʌm",
+        "kokoro_token_ids": [
+          0,
+          65,
+          156,
+          86,
+          54,
+          53,
+          138,
+          55,
+          0
+        ]
+      },
+      {
+        "word": "to",
+        "source": "common_english_ipa",
+        "ipa": "tuː",
+        "kokoro_token_ids": [
+          0,
+          62,
+          63,
+          158,
+          0
+        ]
+      },
+      {
+        "word": "chronotrace",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "kɹˈɑːnətɹˌeɪs",
+        "kokoro_token_ids": [
+          0,
+          53,
+          123,
+          156,
+          69,
+          158,
+          56,
+          83,
+          62,
+          123,
+          157,
+          47,
+          102,
+          61,
+          0
+        ]
+      },
+      {
+        "word": "enterprise",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "ˈɛntɚpɹˌaɪz",
+        "kokoro_token_ids": [
+          0,
+          156,
+          86,
+          56,
+          62,
+          85,
+          58,
+          123,
+          157,
+          43,
+          102,
+          68,
+          0
+        ]
+      },
+      {
+        "word": "2",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "tˈuː",
+        "kokoro_token_ids": [
+          0,
+          62,
+          156,
+          63,
+          158,
+          0
+        ]
+      },
+      {
+        "word": "0",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "zˈiəɹoʊ",
+        "kokoro_token_ids": [
+          0,
+          68,
+          156,
+          51,
+          83,
+          123,
+          57,
+          135,
+          0
+        ]
+      },
+      {
+        "word": "pycentric's",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "paɪˈsɛntɹɪks",
+        "kokoro_token_ids": [
+          0,
+          58,
+          43,
+          102,
+          61,
+          156,
+          86,
+          56,
+          62,
+          123,
+          102,
+          53,
+          61,
+          0
+        ]
+      },
+      {
+        "word": "offline",
+        "source": "common_english_ipa",
+        "ipa": "ˈɔflaɪn",
+        "kokoro_token_ids": [
+          0,
+          156,
+          76,
+          48,
+          54,
+          43,
+          102,
+          56,
+          0
+        ]
+      },
+      {
+        "word": "distributed",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "dˈɪstɹɪbjˌuːɾᵻd",
+        "kokoro_token_ids": [
+          0,
+          46,
+          156,
+          102,
+          61,
+          62,
+          123,
+          102,
+          44,
+          52,
+          157,
+          63,
+          158,
+          125,
+          177,
+          46,
+          0
+        ]
+      },
+      {
+        "word": "trace",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "tɹˈeɪs",
+        "kokoro_token_ids": [
+          0,
+          62,
+          123,
+          156,
+          47,
+          102,
+          61,
+          0
+        ]
+      },
+      {
+        "word": "waterfall",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "wˈɔːɾɚfˌɔːl",
+        "kokoro_token_ids": [
+          0,
+          65,
+          156,
+          76,
+          158,
+          125,
+          85,
+          48,
+          157,
+          76,
+          158,
+          54,
+          0
+        ]
+      },
+      {
+        "word": "and",
+        "source": "common_english_ipa",
+        "ipa": "ænd",
+        "kokoro_token_ids": [
+          0,
+          72,
+          56,
+          46,
+          0
+        ]
+      },
+      {
+        "word": "polyglot",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "pˈɑːlɪɡlˌɑːt",
+        "kokoro_token_ids": [
+          0,
+          58,
+          156,
+          69,
+          158,
+          54,
+          102,
+          92,
+          54,
+          157,
+          69,
+          158,
+          62,
+          0
+        ]
+      },
+      {
+        "word": "performance",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "pɚfˈɔːɹməns",
+        "kokoro_token_ids": [
+          0,
+          58,
+          85,
+          48,
+          156,
+          76,
+          158,
+          123,
+          55,
+          83,
+          56,
+          61,
+          0
+        ]
+      },
+      {
+        "word": "workbench",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "wˈɜːkbɛnʧ",
+        "kokoro_token_ids": [
+          0,
+          65,
+          156,
+          87,
+          158,
+          53,
+          44,
+          86,
+          56,
+          133,
+          0
+        ]
+      },
+      {
+        "word": "in",
+        "source": "common_english_ipa",
+        "ipa": "ˈɪn",
+        "kokoro_token_ids": [
+          0,
+          156,
+          102,
+          56,
+          0
+        ]
+      },
+      {
+        "word": "obsidian",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "əbsˈɪdiən",
+        "kokoro_token_ids": [
+          0,
+          83,
+          44,
+          61,
+          156,
+          102,
+          46,
+          51,
+          83,
+          56,
+          0
+        ]
+      },
+      {
+        "word": "dark",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "dˈɑːɹk",
+        "kokoro_token_ids": [
+          0,
+          46,
+          156,
+          69,
+          158,
+          123,
+          53,
+          0
+        ]
+      },
+      {
+        "word": "mode",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "mˈoʊd",
+        "kokoro_token_ids": [
+          0,
+          55,
+          156,
+          57,
+          135,
+          46,
+          0
+        ]
+      },
+      {
+        "word": "inspect",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "ɪnspˈɛkt",
+        "kokoro_token_ids": [
+          0,
+          102,
+          56,
+          61,
+          58,
+          156,
+          86,
+          53,
+          62,
+          0
+        ]
+      },
+      {
+        "word": "opentelemetry",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "oʊpəntəlˈɛmətɹi",
+        "kokoro_token_ids": [
+          0,
+          57,
+          135,
+          58,
+          83,
+          56,
+          62,
+          83,
+          54,
+          156,
+          86,
+          55,
+          83,
+          62,
+          123,
+          51,
+          0
+        ]
+      },
+      {
+        "word": "span",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "spˈæn",
+        "kokoro_token_ids": [
+          0,
+          61,
+          58,
+          156,
+          72,
+          56,
+          0
+        ]
+      },
+      {
+        "word": "hierarchies",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "hˈaɪɚɹɑːɹkiz",
+        "kokoro_token_ids": [
+          0,
+          50,
+          156,
+          43,
+          102,
+          85,
+          123,
+          69,
+          158,
+          123,
+          53,
+          51,
+          68,
+          0
+        ]
+      },
+      {
+        "word": "critical",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "kɹˈɪɾɪkəl",
+        "kokoro_token_ids": [
+          0,
+          53,
+          123,
+          156,
+          102,
+          125,
+          102,
+          53,
+          83,
+          54,
+          0
+        ]
+      },
+      {
+        "word": "path",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "pˈæθ",
+        "kokoro_token_ids": [
+          0,
+          58,
+          156,
+          72,
+          119,
+          0
+        ]
+      },
+      {
+        "word": "bottlenecks",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "bˈɑːtəlnˌɛks",
+        "kokoro_token_ids": [
+          0,
+          44,
+          156,
+          69,
+          158,
+          62,
+          83,
+          54,
+          56,
+          157,
+          86,
+          53,
+          61,
+          0
+        ]
+      },
+      {
+        "word": "p99",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "pˈiː nˈaɪnti nˈaɪn",
+        "kokoro_token_ids": [
+          0,
+          58,
+          156,
+          51,
+          158,
+          16,
+          56,
+          156,
+          43,
+          102,
+          56,
+          62,
+          51,
+          16,
+          56,
+          156,
+          43,
+          102,
+          56,
+          0
+        ]
+      },
+      {
+        "word": "latency",
+        "source": "common_english_ipa",
+        "ipa": "lˈeɪtənsi",
+        "kokoro_token_ids": [
+          0,
+          54,
+          156,
+          47,
+          102,
+          62,
+          83,
+          56,
+          61,
+          51,
+          0
+        ]
+      },
+      {
+        "word": "histograms",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "hˈɪstəɡɹˌæmz",
+        "kokoro_token_ids": [
+          0,
+          50,
+          156,
+          102,
+          61,
+          62,
+          83,
+          92,
+          123,
+          157,
+          72,
+          55,
+          68,
+          0
+        ]
+      },
+      {
+        "word": "and",
+        "source": "common_english_ipa",
+        "ipa": "ænd",
+        "kokoro_token_ids": [
+          0,
+          72,
+          56,
+          46,
+          0
+        ]
+      },
+      {
+        "word": "deterministic",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "dɪtˌɜːmɪnˈɪstɪk",
+        "kokoro_token_ids": [
+          0,
+          46,
+          102,
+          62,
+          157,
+          87,
+          158,
+          55,
+          102,
+          56,
+          156,
+          102,
+          61,
+          62,
+          102,
+          53,
+          0
+        ]
+      },
+      {
+        "word": "local",
+        "source": "common_english_ipa",
+        "ipa": "lˈoʊkəl",
+        "kokoro_token_ids": [
+          0,
+          54,
+          156,
+          57,
+          135,
+          53,
+          83,
+          54,
+          0
+        ]
+      },
+      {
+        "word": "ai",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "ˌeɪˈaɪ",
+        "kokoro_token_ids": [
+          0,
+          157,
+          47,
+          102,
+          156,
+          43,
+          102,
+          0
+        ]
+      },
+      {
+        "word": "root-cause",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "ɹˈuːtkˈɔːz",
+        "kokoro_token_ids": [
+          0,
+          123,
+          156,
+          63,
+          158,
+          62,
+          53,
+          156,
+          76,
+          158,
+          68,
+          0
+        ]
+      },
+      {
+        "word": "diagnostics",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "dˌaɪəɡnˈɑːstɪks",
+        "kokoro_token_ids": [
+          0,
+          46,
+          157,
+          43,
+          102,
+          83,
+          92,
+          56,
+          156,
+          69,
+          158,
+          61,
+          62,
+          102,
+          53,
+          61,
+          0
+        ]
+      },
+      {
+        "word": "with",
+        "source": "common_english_ipa",
+        "ipa": "wɪð",
+        "kokoro_token_ids": [
+          0,
+          65,
+          102,
+          81,
+          0
+        ]
+      },
+      {
+        "word": "graceful",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "ɡɹˈeɪsfəl",
+        "kokoro_token_ids": [
+          0,
+          92,
+          123,
+          156,
+          47,
+          102,
+          61,
+          48,
+          83,
+          54,
+          0
+        ]
+      },
+      {
+        "word": "offline",
+        "source": "common_english_ipa",
+        "ipa": "ˈɔflaɪn",
+        "kokoro_token_ids": [
+          0,
+          156,
+          76,
+          48,
+          54,
+          43,
+          102,
+          56,
+          0
+        ]
+      },
+      {
+        "word": "ollama",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "ɑːlˈɑːmə",
+        "kokoro_token_ids": [
+          0,
+          69,
+          158,
+          54,
+          156,
+          69,
+          158,
+          55,
+          83,
+          0
+        ]
+      },
+      {
+        "word": "fallback",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "fˈɔːlbæk",
+        "kokoro_token_ids": [
+          0,
+          48,
+          156,
+          76,
+          158,
+          54,
+          44,
+          72,
+          53,
+          0
+        ]
+      },
+      {
+        "word": "switch",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "swˈɪʧ",
+        "kokoro_token_ids": [
+          0,
+          61,
+          65,
+          156,
+          102,
+          133,
+          0
+        ]
+      },
+      {
+        "word": "seamlessly",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "sˈiːmləsli",
+        "kokoro_token_ids": [
+          0,
+          61,
+          156,
+          51,
+          158,
+          55,
+          54,
+          83,
+          61,
+          54,
+          51,
+          0
+        ]
+      },
+      {
+        "word": "across",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "əkɹˈɑːs",
+        "kokoro_token_ids": [
+          0,
+          83,
+          53,
+          123,
+          156,
+          69,
+          158,
+          61,
+          0
+        ]
+      },
+      {
+        "word": "function",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "fˈʌŋkʃən",
+        "kokoro_token_ids": [
+          0,
+          48,
+          156,
+          138,
+          112,
+          53,
+          131,
+          83,
+          56,
+          0
+        ]
+      },
+      {
+        "word": "metrics",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "mˈɛtɹɪks",
+        "kokoro_token_ids": [
+          0,
+          55,
+          156,
+          86,
+          62,
+          123,
+          102,
+          53,
+          61,
+          0
+        ]
+      },
+      {
+        "word": "flame",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "flˈeɪm",
+        "kokoro_token_ids": [
+          0,
+          48,
+          54,
+          156,
+          47,
+          102,
+          55,
+          0
+        ]
+      },
+      {
+        "word": "graphs",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "ɡɹˈæfz",
+        "kokoro_token_ids": [
+          0,
+          92,
+          123,
+          156,
+          72,
+          48,
+          68,
+          0
+        ]
+      },
+      {
+        "word": "differential",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "dˌɪfɚɹˈɛnʃəl",
+        "kokoro_token_ids": [
+          0,
+          46,
+          157,
+          102,
+          48,
+          85,
+          123,
+          156,
+          86,
+          56,
+          131,
+          83,
+          54,
+          0
+        ]
+      },
+      {
+        "word": "a",
+        "source": "common_english_ipa",
+        "ipa": "ˈeɪ",
+        "kokoro_token_ids": [
+          0,
+          156,
+          47,
+          102,
+          0
+        ]
+      },
+      {
+        "word": "b",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "bˈiː",
+        "kokoro_token_ids": [
+          0,
+          44,
+          156,
+          51,
+          158,
+          0
+        ]
+      },
+      {
+        "word": "comparisons",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "kəmpˈæɹɪsənz",
+        "kokoro_token_ids": [
+          0,
+          53,
+          83,
+          55,
+          58,
+          156,
+          72,
+          123,
+          102,
+          61,
+          83,
+          56,
+          68,
+          0
+        ]
+      },
+      {
+        "word": "trace",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "tɹˈeɪs",
+        "kokoro_token_ids": [
+          0,
+          62,
+          123,
+          156,
+          47,
+          102,
+          61,
+          0
+        ]
+      },
+      {
+        "word": "ingestion",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "ɪnʤˈɛsʧən",
+        "kokoro_token_ids": [
+          0,
+          102,
+          56,
+          82,
+          156,
+          86,
+          61,
+          133,
+          83,
+          56,
+          0
+        ]
+      },
+      {
+        "word": "and",
+        "source": "common_english_ipa",
+        "ipa": "ænd",
+        "kokoro_token_ids": [
+          0,
+          72,
+          56,
+          46,
+          0
+        ]
+      },
+      {
+        "word": "daylight",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "dˈeɪlaɪt",
+        "kokoro_token_ids": [
+          0,
+          46,
+          156,
+          47,
+          102,
+          54,
+          43,
+          102,
+          62,
+          0
+        ]
+      },
+      {
+        "word": "ivory",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "ˈaɪvɚɹi",
+        "kokoro_token_ids": [
+          0,
+          156,
+          43,
+          102,
+          64,
+          85,
+          123,
+          51,
+          0
+        ]
+      },
+      {
+        "word": "enterprise",
+        "source": "rule_based_g2p_scanner",
+        "ipa": "ˈɛntɚpɹˌaɪz",
+        "kokoro_token_ids": [
+          0,
+          156,
+          86,
+          56,
+          62,
+          85,
+          58,
+          123,
+          157,
+          43,
+          102,
+          68,
+          0
+        ]
+      },
+      {
+        "word": "themes",
+        "source": "inflected_lexicon_stem",
+        "ipa": "θˈiːmz",
+        "kokoro_token_ids": [
+          0,
+          119,
+          156,
+          51,
+          158,
+          55,
+          68,
+          0
+        ]
+      }
+    ]
+  },
+  "verification": {
+    "status": "VIDEO_MUX_FAILED",
+    "passed_all_gates": false,
+    "min_adherence_target": 85.0,
+    "auto_retry_performed": false,
+    "wav_output_path": "/home/v/Projects/L0_foundations/chronotrace/docs/ga-evidence/walkthrough_narrated.wav",
+    "synthesis": {
+      "status": "success",
+      "sample_rate_hz": 24000,
+      "duration_sec": 34.674,
+      "engine_resolved": "kokoro_onnx",
+      "turns": [
+        {
+          "turn_index": 0,
+          "speaker": "SPEAKER",
+          "voice_id": "af_heart",
+          "emotion": "neutral",
+          "cadence": "natural",
+          "speaking_rate": 1.0,
+          "pitch_semitones": 0.0,
+          "cue_start_ms": null,
+          "wrylies": [],
+          "breath_cues": [
+            "auto:inhale"
+          ],
+          "pause_cues_ms": [],
+          "tool_cues": [],
+          "start_ms": 0,
+          "end_ms": 34674,
+          "duration_ms": 34674,
+          "clean_text": "Welcome to ChronoTrace Enterprise 2.0, PyCentric's offline distributed trace waterfall and polyglot performance workbench. In Obsidian Dark mode, inspect OpenTelemetry span hierarchies, critical path bottlenecks, p99 latency histograms, and deterministic local AI root-cause diagnostics with graceful offline Ollama fallback. Switch seamlessly across Function Metrics, Flame Graphs, differential A/B comparisons, trace ingestion, and Daylight Ivory enterprise themes."
+        }
+      ]
+    },
+    "subtitles": {
+      "cue_count": 7,
+      "srt_output_path": "/home/v/Projects/L0_foundations/chronotrace/docs/ga-evidence/walkthrough_narrated.srt",
+      "vtt_output_path": "/home/v/Projects/L0_foundations/chronotrace/docs/ga-evidence/walkthrough_narrated.vtt",
+      "broadcast_validation": {
+        "passed": true,
+        "max_observed_cps": 13.33,
+        "mean_observed_cps": 11.88,
+        "violation_count": 0
+      }
+    },
+    "stt": {
+      "status": "success",
+      "transcript": "Welcome to Chrono, Trace Enterprise 2.0, PyCentrix Offline Distributed Trace Waterfall and Polyglot Performance Workbench. In Obsidian Dark mode, inspect open telemetry span hierarchies, critical path bottlenecks, P99 latency histograms, and deterministic local AI root cause diagnostics with graceful offline allama fallback. Switch seamlessly across function metrics, flame graphs, differential a slash B comparisons, trace ingestion, and daylight ivory enterprise themes.",
+      "stt_engine_resolved": "faster_whisper_small",
+      "segments": [
+        {
+          "text": "Welcome to Chrono, Trace Enterprise 2.0,",
+          "start_ms": 0,
+          "end_ms": 3420,
+          "confidence": 0.919
+        },
+        {
+          "text": "PyCentrix Offline Distributed Trace Waterfall and Polyglot Performance Workbench.",
+          "start_ms": 4059,
+          "end_ms": 8820,
+          "confidence": 0.848
+        },
+        {
+          "text": "In Obsidian Dark mode, inspect open telemetry span hierarchies,",
+          "start_ms": 9340,
+          "end_ms": 13660,
+          "confidence": 0.847
+        },
+        {
+          "text": "critical path bottlenecks, P99 latency histograms,",
+          "start_ms": 14100,
+          "end_ms": 18220,
+          "confidence": 0.877
+        },
+        {
+          "text": "and deterministic local AI root cause diagnostics with graceful offline allama fallback.",
+          "start_ms": 18300,
+          "end_ms": 24620,
+          "confidence": 0.921
+        },
+        {
+          "text": "Switch seamlessly across function metrics, flame graphs, differential a slash B comparisons,",
+          "start_ms": 24620,
+          "end_ms": 30640,
+          "confidence": 0.783
+        },
+        {
+          "text": "trace ingestion, and daylight ivory enterprise themes.",
+          "start_ms": 31280,
+          "end_ms": 34380,
+          "confidence": 0.929
+        }
+      ]
+    },
+    "score": {
+      "adherence_score": 55.36,
+      "wer": 0.4464,
+      "cer": 0.0685,
+      "total_reference_words": 56,
+      "correct_words": 36,
+      "substitutions": 20,
+      "deletions": 0,
+      "insertions": 5,
+      "wrylies_detected": [],
+      "statutory_compliance_passed": true,
+      "statutory_findings": {},
+      "alignment_diff": [
+        {
+          "type": "equal",
+          "expected": [
+            "Welcome",
+            "to"
+          ],
+          "actual": [
+            "Welcome",
+            "to"
+          ]
+        },
+        {
+          "type": "insert",
+          "expected": [],
+          "actual": [
+            "Chrono,"
+          ]
+        },
+        {
+          "type": "substitute",
+          "expected": [
+            "ChronoTrace"
+          ],
+          "actual": [
+            "Trace"
+          ]
+        },
+        {
+          "type": "equal",
+          "expected": [
+            "Enterprise",
+            "2.0,"
+          ],
+          "actual": [
+            "Enterprise",
+            "2.0,"
+          ]
+        },
+        {
+          "type": "substitute",
+          "expected": [
+            "PyCentric's",
+            "offline",
+            "distributed",
+            "trace",
+            "waterfall"
+          ],
+          "actual": [
+            "PyCentrix",
+            "Offline",
+            "Distributed",
+            "Trace",
+            "Waterfall"
+          ]
+        },
+        {
+          "type": "equal",
+          "expected": [
+            "and"
+          ],
+          "actual": [
+            "and"
+          ]
+        },
+        {
+          "type": "substitute",
+          "expected": [
+            "polyglot",
+            "performance",
+            "workbench."
+          ],
+          "actual": [
+            "Polyglot",
+            "Performance",
+            "Workbench."
+          ]
+        },
+        {
+          "type": "equal",
+          "expected": [
+            "In",
+            "Obsidian",
+            "Dark",
+            "mode,",
+            "inspect"
+          ],
+          "actual": [
+            "In",
+            "Obsidian",
+            "Dark",
+            "mode,",
+            "inspect"
+          ]
+        },
+        {
+          "type": "insert",
+          "expected": [],
+          "actual": [
+            "open"
+          ]
+        },
+        {
+          "type": "substitute",
+          "expected": [
+            "OpenTelemetry"
+          ],
+          "actual": [
+            "telemetry"
+          ]
+        },
+        {
+          "type": "equal",
+          "expected": [
+            "span",
+            "hierarchies,",
+            "critical",
+            "path",
+            "bottlenecks,"
+          ],
+          "actual": [
+            "span",
+            "hierarchies,",
+            "critical",
+            "path",
+            "bottlenecks,"
+          ]
+        },
+        {
+          "type": "substitute",
+          "expected": [
+            "p99"
+          ],
+          "actual": [
+            "P99"
+          ]
+        },
+        {
+          "type": "equal",
+          "expected": [
+            "latency",
+            "histograms,",
+            "and",
+            "deterministic",
+            "local",
+            "AI"
+          ],
+          "actual": [
+            "latency",
+            "histograms,",
+            "and",
+            "deterministic",
+            "local",
+            "AI"
+          ]
+        },
+        {
+          "type": "insert",
+          "expected": [],
+          "actual": [
+            "root"
+          ]
+        },
+        {
+          "type": "substitute",
+          "expected": [
+            "root-cause"
+          ],
+          "actual": [
+            "cause"
+          ]
+        },
+        {
+          "type": "equal",
+          "expected": [
+            "diagnostics",
+            "with",
+            "graceful",
+            "offline"
+          ],
+          "actual": [
+            "diagnostics",
+            "with",
+            "graceful",
+            "offline"
+          ]
+        },
+        {
+          "type": "substitute",
+          "expected": [
+            "Ollama"
+          ],
+          "actual": [
+            "allama"
+          ]
+        },
+        {
+          "type": "equal",
+          "expected": [
+            "fallback.",
+            "Switch",
+            "seamlessly",
+            "across"
+          ],
+          "actual": [
+            "fallback.",
+            "Switch",
+            "seamlessly",
+            "across"
+          ]
+        },
+        {
+          "type": "substitute",
+          "expected": [
+            "Function",
+            "Metrics,",
+            "Flame",
+            "Graphs,"
+          ],
+          "actual": [
+            "function",
+            "metrics,",
+            "flame",
+            "graphs,"
+          ]
+        },
+        {
+          "type": "equal",
+          "expected": [
+            "differential"
+          ],
+          "actual": [
+            "differential"
+          ]
+        },
+        {
+          "type": "insert",
+          "expected": [],
+          "actual": [
+            "a",
+            "slash"
+          ]
+        },
+        {
+          "type": "substitute",
+          "expected": [
+            "A/B"
+          ],
+          "actual": [
+            "B"
+          ]
+        },
+        {
+          "type": "equal",
+          "expected": [
+            "comparisons,",
+            "trace",
+            "ingestion,",
+            "and"
+          ],
+          "actual": [
+            "comparisons,",
+            "trace",
+            "ingestion,",
+            "and"
+          ]
+        },
+        {
+          "type": "substitute",
+          "expected": [
+            "Daylight",
+            "Ivory"
+          ],
+          "actual": [
+            "daylight",
+            "ivory"
+          ]
+        },
+        {
+          "type": "equal",
+          "expected": [
+            "enterprise",
+            "themes."
+          ],
+          "actual": [
+            "enterprise",
+            "themes."
+          ]
+        }
+      ],
+      "normalized_reference": "Welcome to ChronoTrace Enterprise 2.0, PyCentric's offline distributed trace waterfall and polyglot performance workbench. In Obsidian Dark mode, inspect OpenTelemetry span hierarchies, critical path bottlenecks, p99 latency histograms, and deterministic local AI root-cause diagnostics with graceful offline Ollama fallback. Switch seamlessly across Function Metrics, Flame Graphs, differential A/B comparisons, trace ingestion, and Daylight Ivory enterprise themes.",
+      "normalized_hypothesis": "Welcome to Chrono, Trace Enterprise 2.0, PyCentrix Offline Distributed Trace Waterfall and Polyglot Performance Workbench. In Obsidian Dark mode, inspect open telemetry span hierarchies, critical path bottlenecks, P99 latency histograms, and deterministic local AI root cause diagnostics with graceful offline allama fallback. Switch seamlessly across function metrics, flame graphs, differential a slash B comparisons, trace ingestion, and daylight ivory enterprise themes."
+    },
+    "audio_quality_audit": {
+      "duration_sec": 34.674,
+      "sample_rate_hz": 24000,
+      "num_samples": 832171,
+      "clipping_ratio": 0.0,
+      "clipped_samples": 0,
+      "dropout_count": 0,
+      "dropout_duration_sec": 0.0,
+      "rms_jump_count": 67,
+      "integrated_lufs": -21.71,
+      "dc_offset": -0.00012,
+      "quality_score": 70.0,
+      "is_acceptable": true,
+      "issues": [
+        "Sudden gain fluctuations detected: 67 abrupt RMS jumps (> 18 dB).",
+        "Sub-10ms transient clicks or chunk-boundary discontinuities detected: 48 instances."
+      ],
+      "transient_click_count": 48,
+      "plosive_pop_count": 0,
+      "presence_ratio_db": -10.18,
+      "sibilance_centroid_hz": 5549.3
+    },
+    "custom_dictionary_applied": {},
+    "recommended_dictionary_entries": {
+      "chronotrace": "kɹˈɑːnətɹˌeɪs",
+      "pycentric's": "paɪˈsɛntɹɪks",
+      "offline": "ˈɔflaɪn",
+      "distributed": "dˈɪstɹɪbjˌuːɾᵻd",
+      "trace": "tɹˈeɪs",
+      "waterfall": "wˈɔːɾɚfˌɔːl",
+      "polyglot": "pˈɑːlɪɡlˌɑːt",
+      "performance": "pɚfˈɔːɹməns",
+      "workbench": "wˈɜːkbɛnʧ",
+      "opentelemetry": "oʊpəntəlˈɛmətɹi",
+      "p99": "pˈiː nˈaɪnti nˈaɪn",
+      "root-cause": "ɹˈuːtkˈɔːz",
+      "ollama": "ɑːlˈɑːmə",
+      "function": "fˈʌŋkʃən",
+      "metrics": "mˈɛtɹɪks",
+      "flame": "flˈeɪm",
+      "graphs": "ɡɹˈæfz",
+      "ab": "ˈæb",
+      "daylight": "dˈeɪlaɪt",
+      "ivory": "ˈaɪvɚɹi"
+    },
+    "user_decision_prompt": "Script adherence (55.36%) is below 85.0% or statutory compliance failed (True). Apply `recommended_dictionary_entries` via `--entry`, switch `--cadence deliberate`, or re-run with `--auto-retry`.",
+    "video_mux": {
+      "status": "error",
+      "reason": "ffmpeg_mux_failed",
+      "returncode": 234,
+      "stderr_tail": "@ 0x5634a0f2e9c0] Could not find tag for codec vp8 in stream #0, codec not currently supported in container\n[out#0/mp4 @ 0x5634a0f2e8c0] Could not write header (incorrect codec parameters ?): Invalid argument\n[af#0:1 @ 0x5634a0f30640] Error sending frames to consumers: Invalid argument\n[af#0:1 @ 0x5634a0f30640] Task finished with error: Invalid argument\n[af#0:1 @ 0x5634a0f30640] Terminating thread with error: Invalid argument\n[out#0/mp4 @ 0x5634a0f2e8c0] Nothing was written into output file, because at least one of its streams received no packets.\nframe=    0 fps=0.0 q=-1.0 Lsize=       0KiB time=00:00:34.67 bitrate=   0.0kbits/s speed=1.35e+04x elapsed=0:00:00.00    \n[aac @ 0x5634a0ecb9c0] Qavg: nan  Tr: 0.0%  TNS(L): 0.0%  TNS(S): 0.0%  M/S: 0.0%  I/S: 0.0%  PNS: 0.0%\nConversion failed!\n"
+    }
+  },
+  "preset_export": {
+    "id": "custom_studio_pipeline",
+    "title": "CIP Voice Studio Pipeline Script",
+    "domain": "Custom Conversational Flow",
+    "language": "en-US",
+    "script": "Welcome to ChronoTrace Enterprise 2.0, PyCentric's offline distributed trace waterfall and polyglot performance workbench. In Obsidian Dark mode, inspect OpenTelemetry span hierarchies, critical path bottlenecks, p99 latency histograms, and deterministic local AI root-cause diagnostics with graceful offline Ollama fallback. Switch seamlessly across Function Metrics, Flame Graphs, differential A/B comparisons, trace ingestion, and Daylight Ivory enterprise themes.",
+    "mandatory_keywords": [
+      "popia",
+      "recorded",
+      "quality",
+      "compliance"
+    ],
+    "expected_wrylies": []
+  }
+}

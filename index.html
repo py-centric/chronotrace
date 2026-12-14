@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en" class="dark" data-theme-style="m3-glass-carbon">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ChronoTrace Polyglot Profiler</title>
-    <meta name="description" content="Multi-language performance benchmark and function-level CPU and memory profiler for Python, Rust, Go, TypeScript/JavaScript, and Dart." />
-    <meta property="og:title" content="ChronoTrace Polyglot Profiler" />
-    <meta property="og:description" content="Multi-language performance benchmark and function-level CPU and memory profiler for Python, Rust, Go, TypeScript/JavaScript, and Dart." />
+    <title>ChronoTrace Enterprise - Distributed Trace &amp; Polyglot Profiler</title>
+    <meta name="description" content="Enterprise OpenTelemetry distributed trace waterfall inspector, flamegraph profiler, and polyglot performance workbench." />
+    <meta property="og:title" content="ChronoTrace Enterprise" />
+    <meta property="og:description" content="Enterprise OpenTelemetry distributed trace waterfall inspector, flamegraph profiler, and polyglot performance workbench." />
     <meta property="og:type" content="website" />
     <style>
       #pc-splash {
@@ -18,10 +18,10 @@
         align-items: center;
         justify-content: center;
         gap: 12px;
-        background: #020617;
-        color: #f1f5f9;
+        background: #0B0F19;
+        color: #F8F7FC;
         font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        transition: opacity 240ms ease, visibility 240ms ease;
+        transition: opacity 220ms ease, visibility 220ms ease;
       }
       #pc-splash.pc-splash-hidden {
         opacity: 0;
@@ -48,8 +48,8 @@
       .pc-splash-spinner {
         width: 16px;
         height: 16px;
-        border: 2px solid rgba(59, 130, 246, 0.3);
-        border-top-color: #3b82f6;
+        border: 2px solid rgba(124, 58, 237, 0.3);
+        border-top-color: #7C3AED;
         border-radius: 50%;
         animation: pc-spin 0.8s linear infinite;
       }
@@ -58,13 +58,13 @@
       }
     </style>
   </head>
-  <body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased selection:bg-blue-500/30 selection:text-blue-700 dark:selection:text-blue-200 transition-colors">
+  <body class="bg-[#F8F7FC] dark:bg-[#0B0F19] text-slate-900 dark:text-slate-100 antialiased selection:bg-violet-600/30 selection:text-violet-900 dark:selection:text-violet-200 transition-colors">
     <div id="pc-splash" role="status" aria-live="polite">
-      <div class="pc-splash-title">ChronoTrace Polyglot Profiler</div>
-      <div class="pc-splash-meta">v1.0.0 - Local Profiling Engine</div>
+      <div class="pc-splash-title">ChronoTrace Enterprise</div>
+      <div class="pc-splash-meta">v2.0.0 - Local Distributed Trace &amp; Profiling Engine</div>
       <div class="pc-splash-row">
         <span class="pc-splash-spinner" aria-hidden="true"></span>
-        <span id="pc-splash-status">Starting local engine...</span>
+        <span id="pc-splash-status">Initializing telemetry engine...</span>
       </div>
     </div>
     <div id="root"></div>
