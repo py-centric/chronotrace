@@ -241,18 +241,14 @@ export const TraceWaterfallView: React.FC<TraceWaterfallViewProps> = ({
     setOllamaStatus('checking');
     setOllamaDetail(null);
     setOllamaNote(null);
-    const controller = new AbortController();
-    const timer = window.setTimeout(() => controller.abort(), 3500);
     try {
-      await probeOllama(controller.signal);
+      await probeOllama(AbortSignal.timeout(3500));
       setOllamaStatus('online');
     } catch {
       setOllamaStatus('offline');
       setOllamaDetail(
         `Local Ollama at ${ollamaEndpoint} is unreachable. Deterministic offline diagnostics remain available.`
       );
-    } finally {
-      window.clearTimeout(timer);
     }
   };
 
@@ -260,16 +256,15 @@ export const TraceWaterfallView: React.FC<TraceWaterfallViewProps> = ({
     if (!activeTrace || !diagnosis) return;
     setOllamaStatus('analyzing');
     setOllamaDetail(null);
-    const controller = new AbortController();
-    const timer = window.setTimeout(() => controller.abort(), 8000);
     try {
-      const base = await probeOllama(controller.signal);
+      const signal = AbortSignal.timeout(8000);
+      const base = await probeOllama(signal);
       const prompt = `Summarize the root cause in 2 sentences for trace "${activeTrace.name}" (${activeTrace.totalDurationMs}ms, ${activeTrace.errorCount} errors). Primary bottleneck: ${diagnosis.rootCauseSpan?.serviceName} ${diagnosis.rootCauseSpan?.operationName} (${diagnosis.rootCauseSpan?.durationMs}ms).`;
       const response = await fetch(`${base}/api/generate`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ model: ollamaModel, prompt, stream: false }),
-        signal: controller.signal,
+        signal,
       });
       if (!response.ok) throw new Error(`Ollama generate returned HTTP ${response.status}`);
       const data = (await response.json()) as { response?: string };
@@ -280,8 +275,6 @@ export const TraceWaterfallView: React.FC<TraceWaterfallViewProps> = ({
       setOllamaDetail(
         `Local Ollama at ${ollamaEndpoint} is offline or could not run ${ollamaModel}. The deterministic root-cause summary is still available.`
       );
-    } finally {
-      window.clearTimeout(timer);
     }
   };
 

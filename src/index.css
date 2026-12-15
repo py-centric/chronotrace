@@ -134,30 +134,41 @@
 }
 
 /* Precision scrollbars */
-::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.4) transparent;
 }
 
-::-webkit-scrollbar-track {
-  background: transparent;
+.dark * {
+  scrollbar-color: rgba(100, 116, 139, 0.5) transparent;
 }
 
-::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.35);
-  border-radius: 9999px;
-}
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
 
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 163, 184, 0.55);
-}
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
 
-.dark ::-webkit-scrollbar-thumb {
-  background: rgba(100, 116, 139, 0.45);
-}
+  ::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.35);
+    border-radius: 9999px;
+  }
 
-.dark ::-webkit-scrollbar-thumb:hover {
-  background: rgba(124, 58, 237, 0.65);
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(148, 163, 184, 0.55);
+  }
+
+  .dark ::-webkit-scrollbar-thumb {
+    background: rgba(100, 116, 139, 0.45);
+  }
+
+  .dark ::-webkit-scrollbar-thumb:hover {
+    background: rgba(124, 58, 237, 0.65);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

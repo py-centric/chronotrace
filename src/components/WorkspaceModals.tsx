@@ -478,16 +478,12 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 
   const handleTestOllama = async () => {
     setProbeState('testing');
-    const controller = new AbortController();
-    const timer = window.setTimeout(() => controller.abort(), 2500);
     try {
       const res = await fetch(`${ollamaEndpoint.replace(/\/+$/, '')}/api/tags`, {
-        signal: controller.signal,
+        signal: AbortSignal.timeout(2500),
       });
-      window.clearTimeout(timer);
       setProbeState(res.ok ? 'ok' : 'offline');
     } catch {
-      window.clearTimeout(timer);
       setProbeState('offline');
     }
   };

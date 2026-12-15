@@ -646,7 +646,8 @@ export function parseOtelJson(raw: string, fallbackName = 'Imported OTel Trace')
     parsed = JSON.parse(raw);
   } catch (err) {
     throw new Error(
-      `Invalid JSON payload: ${err instanceof Error ? err.message : 'Unable to parse JSON'}`
+      `Invalid JSON payload: ${err instanceof Error ? err.message : 'Unable to parse JSON'}`,
+      { cause: err }
     );
   }
 

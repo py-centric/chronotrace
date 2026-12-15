@@ -1,0 +1,9 @@
+# ChronoTrace Customer Journey Regression Script
+# Validate: webcrawler run crawler/journey_chronotrace.wc --dry-run
+
+goto "http://127.0.0.1:8101/"
+wait for_selector "main, #root", 10000
+verify "#root" exists
+click "[data-testid='calm-mode-toggle']"
+extract "h1, h2" as trace_headings
+print "ChronoTrace journey check completed"
